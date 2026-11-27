@@ -80,6 +80,18 @@ img {
   display: block;
 }
 
+/*===== SCROLL PROGRESS =====*/
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--first-color), #6c92ff);
+  z-index: 150;
+  transition: width 0.1s linear;
+}
+
 /*===== CLASS CSS ===== */
 .section-title {
   position: relative;
@@ -373,17 +385,25 @@ img {
   gap: 0.45rem;
   padding: 0.5rem 0.95rem;
   border-radius: 0.55rem;
+  border: none;
   background-color: #fff;
   box-shadow: 0 2px 12px rgba(14, 36, 49, 0.08);
   color: var(--second-color);
+  font-family: var(--body-font);
   font-size: var(--smaller-font-size);
   font-weight: var(--font-semi);
+  cursor: pointer;
   transition: 0.25s;
 }
 
 .about__chip i {
   color: var(--first-color);
   font-size: 1.1rem;
+}
+
+.copy-btn__icon {
+  font-size: 0.95rem !important;
+  opacity: 0.65;
 }
 
 .about__chip:hover {
@@ -625,6 +645,16 @@ img {
   display: flex;
   flex-direction: column;
   flex: 1;
+}
+
+.project__category {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: var(--font-semi);
+  color: var(--first-color);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
 }
 
 .project__header {
@@ -880,6 +910,56 @@ img {
   max-height: 78vh;
   object-fit: contain;
   background-color: #0b132b;
+}
+
+/* ===== TOAST & SCROLL UP =====*/
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%) translateY(1rem);
+  background-color: var(--second-color);
+  color: #fff;
+  padding: 0.65rem 1.2rem;
+  border-radius: 0.55rem;
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-semi);
+  box-shadow: 0 10px 28px rgba(13, 27, 62, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 250;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.scrollup {
+  position: fixed;
+  right: 1.25rem;
+  bottom: -3rem;
+  background-color: var(--first-color);
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  box-shadow: 0 8px 22px rgba(64, 112, 244, 0.3);
+  transition: bottom 0.3s, background-color 0.25s;
+  z-index: 120;
+}
+
+.scrollup:hover {
+  background-color: var(--first-color-dark);
+}
+
+.scrollup.show-scroll {
+  bottom: 1.5rem;
 }
 
 /* ===== FOOTER =====*/

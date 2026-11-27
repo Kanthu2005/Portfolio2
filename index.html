@@ -18,6 +18,9 @@
 </head>
 
 <body>
+    <!--===== SCROLL PROGRESS =====-->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
     <!--===== HEADER =====-->
     <header class="l-header">
         <nav class="nav bd-grid">
@@ -120,14 +123,16 @@
                     </div>
 
                     <div class="about__info">
-                        <a href="mailto:naikkanthu2@gmail.com" class="about__chip">
+                        <button type="button" class="about__chip copy-btn" data-copy="naikkanthu2@gmail.com">
                             <i class='bx bx-envelope'></i>
                             <span>naikkanthu2@gmail.com</span>
-                        </a>
-                        <a href="tel:+917416951548" class="about__chip">
+                            <i class='bx bx-copy copy-btn__icon'></i>
+                        </button>
+                        <button type="button" class="about__chip copy-btn" data-copy="+91 7416951548">
                             <i class='bx bx-phone'></i>
                             <span>+91 7416951548</span>
-                        </a>
+                            <i class='bx bx-copy copy-btn__icon'></i>
+                        </button>
                         <a href="https://github.com/Kanthu2005" target="_blank" rel="noopener noreferrer"
                             class="about__chip">
                             <i class='bx bxl-github'></i>
@@ -262,6 +267,7 @@
                         <span class="project__zoom-hint"><i class='bx bx-expand-alt'></i> View</span>
                     </button>
                     <div class="project__content">
+                        <span class="project__category">Backend &amp; Operations System</span>
                         <div class="project__header">
                             <h3 class="project__title">DineFlow: Restaurant and Kitchen Management System</h3>
                             <a href="https://github.com/Kanthu2005" target="_blank" rel="noopener noreferrer"
@@ -300,6 +306,7 @@
                         <span class="project__zoom-hint"><i class='bx bx-expand-alt'></i> View</span>
                     </button>
                     <div class="project__content">
+                        <span class="project__category">Full-Stack &amp; Computer Vision</span>
                         <div class="project__header">
                             <h3 class="project__title">ProctorAI: AI-Powered Online Assessment Platform</h3>
                             <a href="https://github.com/Kanthu2005" target="_blank" rel="noopener noreferrer"
@@ -341,6 +348,7 @@
                         <span class="project__zoom-hint"><i class='bx bx-expand-alt'></i> View</span>
                     </button>
                     <div class="project__content">
+                        <span class="project__category">ATS &amp; AI Recruitment</span>
                         <div class="project__header">
                             <h3 class="project__title">HIRE-ME: AI-Powered Job Portal</h3>
                             <a href="https://github.com/Kanthu2005" target="_blank" rel="noopener noreferrer"
@@ -476,6 +484,12 @@
             <img src="" alt="" id="lightbox-img" class="lightbox__img">
         </div>
     </div>
+
+    <!--===== TOAST & SCROLL UP =====-->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <a href="#home" class="scrollup" id="scroll-up" aria-label="Back to top">
+        <i class='bx bx-up-arrow-alt'></i>
+    </a>
 
     <!--===== SCROLL REVEAL =====-->
     <script src="https://unpkg.com/scrollreveal"></script>

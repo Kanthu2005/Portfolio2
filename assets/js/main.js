@@ -1,7 +1,7 @@
-    /*===== MENU SHOW =====*/
-    const showMenu = (toggleId, navId) => {
-        const toggle = document.getElementById(toggleId),
-            nav = document.getElementById(navId)
+/*===== MENU SHOW =====*/
+const showMenu = (toggleId, navId) => {
+    const toggle = document.getElementById(toggleId),
+        nav = document.getElementById(navId)
 
     if (toggle && nav) {
         toggle.addEventListener('click', () => {
@@ -22,17 +22,19 @@ function linkAction() {
 }
 navLink.forEach(n => n.addEventListener('click', linkAction))
 
-/*==================== SCROLL SECTIONS ACTIVE LINK ====================*/
+/*==================== SCROLL ACTIVE, PROGRESS & BACK TO TOP ====================*/
 const sections = document.querySelectorAll('section[id]')
+const scrollProgress = document.getElementById('scroll-progress')
+const scrollUpBtn = document.getElementById('scroll-up')
 
-    const scrollActive = () => {
-        const scrollDown = window.scrollY
+const handleScroll = () => {
+    const scrollDown = window.scrollY
 
-            sections.forEach(current => {
-                const sectionHeight = current.offsetHeight,
-                    sectionTop = current.offsetTop - 58,
-                    sectionId = current.getAttribute('id'),
-                    sectionsClass = document.querySelector('.nav__menu a[href*=' + sectionId + ']')
+    sections.forEach(current => {
+        const sectionHeight = current.offsetHeight,
+            sectionTop = current.offsetTop - 58,
+            sectionId = current.getAttribute('id'),
+            sectionsClass = document.querySelector('.nav__menu a[href*=' + sectionId + ']')
 
         if (sectionsClass) {
             if (scrollDown > sectionTop && scrollDown <= sectionTop + sectionHeight) {
@@ -42,8 +44,50 @@ const sections = document.querySelectorAll('section[id]')
             }
         }
     })
+
+    if (scrollProgress) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight
+        const pct = docHeight > 0 ? Math.min(100, (scrollDown / docHeight) * 100) : 0
+        scrollProgress.style.width = `${pct}%`
+    }
+
+    if (scrollUpBtn) {
+        if (scrollDown >= 350) {
+            scrollUpBtn.classList.add('show-scroll')
+        } else {
+            scrollUpBtn.classList.remove('show-scroll')
+        }
+    }
 }
-window.addEventListener('scroll', scrollActive)
+window.addEventListener('scroll', handleScroll)
+
+/*==================== COPY TO CLIPBOARD TOAST ====================*/
+const toast = document.getElementById('toast')
+const copyButtons = document.querySelectorAll('.copy-btn')
+let toastTimer
+
+const showToast = (msg) => {
+    if (!toast) return
+    toast.textContent = msg
+    toast.classList.add('is-visible')
+    clearTimeout(toastTimer)
+    toastTimer = setTimeout(() => {
+        toast.classList.remove('is-visible')
+    }, 2200)
+}
+
+copyButtons.forEach(btn => {
+    btn.addEventListener('click', async () => {
+        const value = btn.getAttribute('data-copy')
+        if (!value) return
+        try {
+            await navigator.clipboard.writeText(value)
+            showToast(`Copied: ${value}`)
+        } catch {
+            showToast(value)
+        }
+    })
+})
 
 /*==================== PROJECT IMAGE LIGHTBOX ====================*/
 const lightbox = document.getElementById('lightbox')
