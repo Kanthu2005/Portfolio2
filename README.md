@@ -2,6 +2,10 @@
 
 A responsive personal portfolio website built with **HTML5, CSS3/SCSS, and Vanilla JavaScript**, showcasing my background, technical skills, full-stack & AI projects, education, and contact information.
 
+## Vercel Deployment
+
+[Open the portfolio project on Vercel](https://vercel.com/kanthu2005/portfolio_2)
+
 ![Portfolio Preview](assets/portfolio-preview.jpg)
 
 ## Overview
